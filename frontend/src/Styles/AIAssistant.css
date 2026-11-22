@@ -61,3 +61,181 @@
 @media(max-width:380px){.foodAiShelf{grid-template-columns:1fr 1fr}.foodAiCard img{height:96px}.foodAiTopbar{padding:0 12px}.foodAiDiscovery strong{font-size:11px}}
 
 .foodAiPersonalNote{display:block;margin-top:9px;color:#b32649;font-size:10px;font-weight:700}.foodAiOffers{margin:10px 0 24px;padding:14px;border:1px solid #f0d6dd;border-radius:14px;background:#fff9fa}.foodAiOffers>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:11px}.foodAiOffers>div:first-child strong{color:#b91f43;font-size:13px}.foodAiOffers>div:first-child small{color:#8f8187;font-size:10px}.foodAiOfferList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.foodAiOfferList article{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px dashed #e6a9b7;border-radius:10px;background:#fff}.foodAiOfferList b{color:#b91f43;font-size:12px;letter-spacing:.5px}.foodAiOfferList span{color:#302930;font-size:12px;font-weight:800}.foodAiOfferList small{color:#887b81;font-size:9px}@media(max-width:380px){.foodAiOfferList{grid-template-columns:1fr}}
+
+
+/* FoodAI discovery workspace refresh */
+.foodAiScreen{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(217,35,63,.09),transparent 34%),
+    radial-gradient(ellipse at 92% 12%,rgba(245,177,120,.13),transparent 28%),
+    #fffdfa;
+}
+.foodAiTopbar{
+  height:76px;flex-basis:76px;
+  border-bottom:1px solid rgba(217,35,63,.10);
+  background:rgba(255,253,250,.92);
+  backdrop-filter:blur(18px);
+}
+.foodAiTopbar button{
+  border-color:#f0d9dc;background:#fff;color:#a91d36;
+  transition:transform .18s ease,background .18s ease;
+}
+.foodAiTopbar button:hover{transform:translateY(-2px);background:#fff0f2}
+.foodAiTopbar strong{font-size:18px;font-weight:900;letter-spacing:-.4px}
+.foodAiTopbar small{font-size:11px;letter-spacing:.15px}
+.foodAiContent{
+  width:min(1120px,100%);padding:38px 30px 42px;
+  background:transparent;
+}
+.foodAiLanding{max-width:1040px}
+.foodAiHeroIcon{
+  width:58px;height:58px;border-radius:20px;
+  border:1px solid #f1c5ce;
+  background:linear-gradient(145deg,#ffe0e7,#fff8f3);
+  box-shadow:0 12px 30px rgba(191,28,63,.13);
+}
+.foodAiEyebrow{font-size:10px;letter-spacing:2.4px}
+.foodAiLanding h1{
+  font-size:clamp(42px,6vw,64px);letter-spacing:-2.8px;
+  line-height:.99;margin:16px 0 14px;
+}
+.foodAiLanding>p{max-width:590px;font-size:14px;line-height:1.8}
+.foodAiSearchHint{
+  width:max-content;max-width:100%;padding:10px 16px;
+  border:1px solid #f0e2df;border-radius:999px;
+  background:rgba(255,255,255,.78);color:#827477;
+}
+.foodAiDiscoveryHeading,.foodAiShelfHeading{margin-bottom:15px}
+.foodAiDiscoveryHeading h2,.foodAiShelfHeading h2{
+  font-size:19px;font-weight:850;letter-spacing:-.45px;
+}
+.foodAiDiscoveryGrid{gap:12px;margin-bottom:34px}
+.foodAiDiscovery{
+  min-height:68px;padding:13px 15px;border-radius:17px;
+  border-color:#eee5e0;background:rgba(255,255,255,.88);
+  box-shadow:0 7px 22px rgba(46,26,22,.045);
+}
+.foodAiDiscovery:hover,.foodAiDiscovery.active{
+  border-color:#e8a1ae;background:#fff7f7;
+  box-shadow:0 12px 26px rgba(185,31,62,.09);
+}
+.foodAiDiscovery>span{
+  width:38px;height:38px;flex-basis:38px;border-radius:13px;
+  background:#fff0f2;font-size:18px;
+}
+.foodAiDiscovery strong{font-size:12px;font-weight:800}
+.foodAiShelf{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+}
+.foodAiCard{
+  border-color:#eee5df;border-radius:18px;
+  box-shadow:0 8px 24px rgba(44,27,20,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.foodAiCard:hover{
+  transform:translateY(-4px);border-color:#e7b2b8;
+  box-shadow:0 16px 34px rgba(44,27,20,.10);
+}
+.foodAiCard img{height:158px}
+.foodAiCardBody{padding:13px 14px 14px}
+.foodAiCard strong{font-size:14px;letter-spacing:-.2px}
+.foodAiCard small{font-size:10px}
+.foodAiCard p{font-size:11px;line-height:1.55}
+.foodAiCard .foodAiPrice{font-size:15px;font-weight:900}
+.foodAiCard>button{
+  width:calc(100% - 28px);margin:0 14px 14px;padding:10px;
+  border-radius:999px;background:#d9233f;color:#fff;
+  box-shadow:0 6px 15px rgba(217,35,63,.14);
+}
+.foodAiCard>button:hover{background:#b91c35}
+.foodAiResults{gap:14px}
+.foodAiReply{border-radius:5px 18px 18px 18px;padding:16px 18px}
+.foodAiUserMessage{border-radius:18px 18px 5px 18px;padding:13px 17px}
+.foodAiQuickPrompts{
+  width:min(1120px,100%);padding:10px 24px;
+  background:rgba(255,253,250,.96);
+}
+.foodAiQuickPrompts button{
+  padding:9px 13px;border-color:#f0d7dc;background:#fff;
+  font-weight:700;
+}
+.foodAiComposer{
+  width:min(1040px,calc(100% - 36px));padding:10px 12px;
+  border-color:#ebc5cb;border-radius:999px;
+  box-shadow:0 12px 34px rgba(73,26,35,.10);
+}
+.foodAiComposer button:last-child{background:#d9233f}
+.foodAiNote{background:rgba(255,253,250,.96);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.foodAiOffers{border-radius:17px}
+@media(min-width:900px){
+  .foodAiLanding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:42px;align-items:start}
+  .foodAiHeroIcon,.foodAiEyebrow,.foodAiLanding h1,.foodAiLanding>p,.foodAiSearchHint{grid-column:1}
+  .foodAiHeroIcon{margin:4px 0 17px}
+  .foodAiEyebrow{text-align:left}
+  .foodAiLanding h1{text-align:left}
+  .foodAiLanding>p{margin:0 0 16px}
+  .foodAiSearchHint{justify-content:flex-start;margin:0 0 34px}
+  .foodAiDiscoveryHeading,.foodAiDiscoveryGrid{grid-column:1}
+  .foodAiShelfHeading,.foodAiShelf{grid-column:2}
+  .foodAiDiscoveryHeading{grid-row:1;align-self:end;margin-top:8px}
+  .foodAiDiscoveryGrid{grid-row:2}
+  .foodAiShelfHeading{grid-row:1;align-self:end;margin-top:8px}
+  .foodAiShelf{grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foodAiCard img{height:145px}
+}
+@media(max-width:899px){
+  .foodAiContent{padding:28px 20px 34px}
+  .foodAiLanding h1{text-align:center}
+}
+@media(max-width:650px){
+  .foodAiTopbar{height:64px;flex-basis:64px}
+  .foodAiContent{padding:22px 14px 28px}
+  .foodAiLanding h1{font-size:clamp(38px,11vw,50px);letter-spacing:-2px}
+  .foodAiSearchHint{font-size:10px;text-align:center;padding:9px 12px}
+  .foodAiDiscoveryGrid{gap:9px}
+  .foodAiDiscovery{min-height:60px;border-radius:14px}
+  .foodAiShelf{gap:10px}
+  .foodAiCard{border-radius:15px}
+  .foodAiCard img{height:116px}
+  .foodAiCardBody{padding:10px}
+  .foodAiCard>button{width:calc(100% - 20px);margin:0 10px 10px;padding:9px}
+  .foodAiQuickPrompts{padding:8px 12px}
+  .foodAiComposer{width:calc(100% - 22px);grid-template-columns:34px minmax(0,1fr) 38px;padding:7px 8px}
+  .foodAiComposer button{width:34px;height:34px}
+}
+@media(max-width:380px){
+  .foodAiDiscovery{gap:7px}
+  .foodAiDiscovery>span{width:30px;height:30px;flex-basis:30px}
+  .foodAiDiscovery strong{font-size:10px}
+}
+body.dark-mode .foodAiScreen{
+  background:radial-gradient(ellipse at 12% 0%,rgba(217,35,63,.13),transparent 34%),#11100f;
+  color:#f5f2ef;
+}
+body.dark-mode .foodAiTopbar,
+body.dark-mode .foodAiQuickPrompts,
+body.dark-mode .foodAiNote{background:rgba(20,18,17,.96);border-color:#35302d}
+body.dark-mode .foodAiTopbar button,
+body.dark-mode .foodAiDiscovery,
+body.dark-mode .foodAiCard,
+body.dark-mode .foodAiReply,
+body.dark-mode .foodAiComposer,
+body.dark-mode .foodAiQuickPrompts button{
+  background:#1d1a19;color:#f5f2ef;border-color:#403633;
+}
+body.dark-mode .foodAiLanding h1,
+body.dark-mode .foodAiDiscoveryHeading h2,
+body.dark-mode .foodAiShelfHeading h2,
+body.dark-mode .foodAiCard strong,
+body.dark-mode .foodAiCard .foodAiPrice,
+body.dark-mode .foodAiReply p,
+body.dark-mode .foodAiComposer input{color:#f5f2ef}
+body.dark-mode .foodAiLanding>p,
+body.dark-mode .foodAiCard p,
+body.dark-mode .foodAiCard small,
+body.dark-mode .foodAiNote{color:#b8aaa7}
+body.dark-mode .foodAiSearchHint{background:#1d1a19;border-color:#403633;color:#c5b8b4}
+body.dark-mode .foodAiDiscovery>span{background:#382027}
+body.dark-mode .foodAiCard>button{background:#d9233f;color:#fff;border-color:#d9233f}
+body.dark-mode .foodAiOffers{background:#21191b;border-color:#55313a}
+body.dark-mode .foodAiOfferList article{background:#1d1a19;border-color:#68404a}
