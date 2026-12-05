@@ -355,3 +355,37 @@ body.dark-mode .theme-toggle-button {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Food App visual system — unified brand foundation */
+:root {
+  --app-brand: #e31837;
+  --app-brand-hover: #c91530;
+  --app-brand-soft: rgba(227, 24, 55, .08);
+  --app-ink: #21191b;
+  --app-muted: #766d70;
+  --app-surface: #ffffff;
+  --app-page: #fffdfc;
+  --app-border: #eee5e7;
+  --app-radius-sm: 10px;
+  --app-radius-md: 16px;
+  --app-radius-lg: 24px;
+  --app-shadow-sm: 0 6px 22px rgba(42, 18, 24, .055);
+  --app-shadow-md: 0 16px 40px rgba(42, 18, 24, .09);
+  --app-shadow-lg: 0 24px 60px rgba(42, 18, 24, .13);
+  --brand-red: #e31837;
+  --brand-red-dark: #c91530;
+  --brand-cream: #fffdfc;
+}
+
+body { background: var(--app-page); color: var(--app-ink); }
+::selection { background: rgba(227, 24, 55, .18); color: inherit; }
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(227, 24, 55, .32);
+  outline-offset: 3px;
+}
+.homePage, .menuPage, .foodDetailsPage, .cartPage, .paymentPage,
+.profile-page, .customer-tool-page {
+  --brand-red: #e31837;
+  --brand-red-dark: #c91530;
+}
