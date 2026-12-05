@@ -706,3 +706,27 @@
     transform: none;
   }
 }
+
+
+/* Accessibility refinements */
+.homePage a:focus-visible,
+.homePage button:focus-visible,
+.homePage input:focus-visible {
+  outline: 3px solid #9f1029;
+  outline-offset: 4px;
+}
+
+.homePage .foodRating {
+  min-height: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homePage *,
+  .homePage *::before,
+  .homePage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
