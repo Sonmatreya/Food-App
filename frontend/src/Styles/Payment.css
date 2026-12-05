@@ -1227,3 +1227,16 @@
 .foodie-redeem-panel .foodie-redeem-applied{color:#16804a;font-weight:700}
 .foodie-rewards-discount{margin-top:8px}
 @media(max-width:480px){.foodie-redeem-panel{padding:12px}.foodie-redeem-controls button{padding:0 10px}}
+
+
+/* Checkout presentation refinement */
+.paymentPage { background: #fffdfc; }
+.paymentHeader h1 { letter-spacing: -.04em; }
+.paymentSteps { border-radius: 15px; }
+.paymentStep.active > span { box-shadow: 0 0 0 5px rgba(227,24,55,.09); }
+.paymentCard, .paymentSummary { border-radius: 18px; box-shadow: 0 8px 26px rgba(42,18,24,.055); }
+.paymentMethod { border-radius: 13px; }
+.paymentMethod.active { border-color: rgba(227,24,55,.48); background: #fff8f9; }
+.paymentMethodRadio { accent-color: #e31837; }
+.placeOrderButton { border-radius: 12px; box-shadow: 0 9px 22px rgba(227,24,55,.16); }
+.placeOrderButton:hover:not(:disabled) { box-shadow: 0 12px 26px rgba(227,24,55,.22); }
