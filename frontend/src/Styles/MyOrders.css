@@ -1008,3 +1008,5 @@
 }
 .my-orders-invoice:hover { border-color: #e31837; color: #e31837; background: #fff8f9; }
 .my-orders-invoice:focus-visible { outline: 2px solid #e31837; outline-offset: 2px; }
+
+.my-order-support-count { margin: -2px 0 0; color: var(--muted-text, #81747a); font-size: 10px; text-align: right; }
