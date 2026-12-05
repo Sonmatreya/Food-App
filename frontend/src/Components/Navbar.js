@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import ReorderIcon from "@mui/icons-material/Reorder";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -121,9 +121,13 @@ function Navbar() {
           />
           {searchTerm && <button type="button" className="navbar-search-clear" onClick={() => setSearchTerm("")} aria-label="Clear search">×</button>}
         </form>
-        <nav className={`menu-links ${isOpen ? "active" : ""}`}>
+        <nav id="primary-navigation" className={`menu-links ${isOpen ? "active" : ""}`} aria-label="Main navigation">
           <div className="mobile-menu-head"><span>Food App</span><button type="button" onClick={closeMenu} aria-label="Close menu"><CloseIcon /></button></div>
-          <Link to="/" onClick={closeMenu}>Home</Link><Link to="/menu" onClick={closeMenu}>Menu</Link><Link to="/about" onClick={closeMenu}>About</Link><Link to="/services" onClick={closeMenu}>Services</Link><Link to="/contact" onClick={closeMenu}>Contact</Link>
+          <NavLink to="/" end className={({ isActive }) => isActive ? "active" : ""} onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/menu" className={({ isActive }) => isActive ? "active" : ""} onClick={closeMenu}>Menu</NavLink>
+          <NavLink to="/about" className={({ isActive }) => isActive ? "active" : ""} onClick={closeMenu}>About</NavLink>
+          <NavLink to="/services" className={({ isActive }) => isActive ? "active" : ""} onClick={closeMenu}>Services</NavLink>
+          <NavLink to="/contact" className={({ isActive }) => isActive ? "active" : ""} onClick={closeMenu}>Contact</NavLink>
           <button type="button" className="mobile-delivery-location delivery-location location-button" onClick={handleLocation}>
             <LocationOnOutlinedIcon />
             <div>
@@ -139,7 +143,7 @@ function Navbar() {
           <Link to="/cart" className="nav-icon-button cart-link" aria-label={`Shopping cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`} onClick={closeMenu}><ShoppingCartIcon />{cartCount > 0 && <span className="cart-count-badge" aria-hidden="true">{cartCount > 99 ? "99+" : cartCount}</span>}</Link>
           {user ? <button type="button" className="account-button" onClick={() => navigate("/profile")}>{user.profileImage ? <img src={user.profileImage} alt="Profile" className="user-avatar" /> : <span className="user-avatar-placeholder">{user.name ? user.name.charAt(0).toUpperCase() : "U"}</span>}<span>{user.name || "Account"}</span></button> : <button type="button" className="login-btn" onClick={() => navigate("/login")}>Sign In</button>}
         </div>
-        <button type="button" className="toggle-button" onClick={() => setIsOpen((previous) => !previous)} aria-label="Open navigation menu" aria-expanded={isOpen}>{isOpen ? <CloseIcon /> : <ReorderIcon />}</button>
+        <button type="button" className="toggle-button" onClick={() => setIsOpen((previous) => !previous)} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-controls="primary-navigation" aria-expanded={isOpen}>{isOpen ? <CloseIcon /> : <ReorderIcon />}</button>
       </div>
     </header>
   );
