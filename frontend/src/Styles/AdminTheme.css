@@ -196,3 +196,11 @@
 @media(max-width:480px){
   .admin-dashboard-stats{grid-template-columns:1fr!important}
 }
+
+
+/* Shared restaurant admin palette aligned with customer storefront */
+:root {
+  --admin-red: #e31837;
+  --admin-red-dark: #c91530;
+  --admin-red-soft: #fff1f3;
+}
