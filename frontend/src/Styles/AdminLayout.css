@@ -92,3 +92,13 @@
  .admin-mobile-menu{background:#181c21;border-color:#30363e;color:#d4d9df}
  .admin-topbar-avatar{background:#351e23;color:#ff7b84;border-color:#5a3038}
 }
+
+
+/* Keep the admin shell visually connected to the Food App brand */
+.admin-sidebar { border-right-color: #252a31; }
+.admin-brand-mark { background: #e31837; box-shadow: 0 8px 22px rgba(227,24,55,.22); }
+.admin-brand-copy strong span { color: #ff697b; }
+.admin-sidebar-link.active {
+  background: linear-gradient(90deg,rgba(227,24,55,.19),rgba(227,24,55,.07));
+  border-color: rgba(227,24,55,.32);
+}
