@@ -319,3 +319,14 @@
   }
   .admin-sales-bar-wrap{border-color:#2b2f35}
 }
+
+
+/* Admin dashboard brand and data-surface refinement */
+.admin-dashboard-page { --admin-red: #e31837; }
+.admin-dashboard-hero { border-radius: 20px; }
+.admin-stat-card, .admin-dashboard-panel { border-radius: 16px; }
+.admin-stat-card:before { background: #e31837; }
+.admin-quick-action { border-radius: 13px; }
+.admin-quick-icon { color: #e31837; }
+.admin-dashboard-bottom-banner button { background: #e31837; }
+.admin-dashboard-bottom-banner button:hover { background: #c91530; }
