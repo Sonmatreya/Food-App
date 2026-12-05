@@ -169,12 +169,14 @@ function Menu() {
             onChange={(event) => handleSearchChange(event.target.value)}
             onKeyDown={(event) => { if (event.key === "Escape") setShowSuggestions(false); }}
             aria-label="Search food"
+            aria-expanded={showSuggestions && searchSuggestions.length > 0}
+            aria-controls="menu-search-suggestions"
             autoComplete="off"
           />
           {showSuggestions && searchSuggestions.length > 0 && (
-            <div className="menuSearchSuggestions">
+            <div className="menuSearchSuggestions" id="menu-search-suggestions" role="listbox" aria-label="Food search suggestions">
               {searchSuggestions.map((food) => (
-                <button type="button" key={food._id} onMouseDown={(event) => event.preventDefault()} onClick={() => { handleSearchChange(food.name); setShowSuggestions(false); }}>
+                <button type="button" role="option" aria-selected="false" key={food._id} onMouseDown={(event) => event.preventDefault()} onClick={() => { handleSearchChange(food.name); setShowSuggestions(false); }}>
                   <span>🍽️</span><div><strong>{food.name}</strong><small>{food.category} · ₹{Number(food.price || 0).toFixed(2)}</small></div>
                 </button>
               ))}
@@ -199,6 +201,7 @@ function Menu() {
                 type="button"
                 key={category}
                 className={selectedCategory === category ? "categoryFilter active" : "categoryFilter"}
+                aria-pressed={selectedCategory === category}
                 onClick={() => handleCategoryChange(category)}
               >
                 {category}
@@ -245,25 +248,25 @@ function Menu() {
                 <div className="menuChipGroup">
                   <strong>Price range</strong>
                   <div className="menuOptionChips">
-                    {[["all","Any price"],["0-150","Under ₹150"],["150-300","₹150–₹300"],["300-500","₹300–₹500"],["500","₹500+"]].map(([value,label]) => <button type="button" key={value} className={priceRange === value ? "menuOptionChip selected" : "menuOptionChip"} onClick={() => { setPriceRange(value); setCurrentPage(1); }}>{label}</button>)}
+                    {[["all","Any price"],["0-150","Under ₹150"],["150-300","₹150–₹300"],["300-500","₹300–₹500"],["500","₹500+"]].map(([value,label]) => <button type="button" key={value} className={priceRange === value ? "menuOptionChip selected" : "menuOptionChip"} aria-pressed={priceRange === value} onClick={() => { setPriceRange(value); setCurrentPage(1); }}>{label}</button>)}
                   </div>
                 </div>
                 <div className="menuChipGroup">
                   <strong>Dietary preference</strong>
                   <div className="menuOptionChips">
-                    {[["all","Any"],["vegetarian","🟢 Veg"],["non-vegetarian","🔴 Non-veg"],["vegan","🌱 Vegan"]].map(([value,label]) => <button type="button" key={value} className={dietaryType === value ? "menuOptionChip selected" : "menuOptionChip"} onClick={() => { setDietaryType(value); setCurrentPage(1); }}>{label}</button>)}
+                    {[["all","Any"],["vegetarian","🟢 Veg"],["non-vegetarian","🔴 Non-veg"],["vegan","🌱 Vegan"]].map(([value,label]) => <button type="button" key={value} className={dietaryType === value ? "menuOptionChip selected" : "menuOptionChip"} aria-pressed={dietaryType === value} onClick={() => { setDietaryType(value); setCurrentPage(1); }}>{label}</button>)}
                   </div>
                 </div>
                 <div className="menuChipGroup">
                   <strong>Spice level</strong>
                   <div className="menuOptionChips">
-                    {[["all","Any"],["mild","Mild"],["medium","Medium"],["hot","Hot 🔥"]].map(([value,label]) => <button type="button" key={value} className={spiceLevel === value ? "menuOptionChip selected" : "menuOptionChip"} onClick={() => { setSpiceLevel(value); setCurrentPage(1); }}>{label}</button>)}
+                    {[["all","Any"],["mild","Mild"],["medium","Medium"],["hot","Hot 🔥"]].map(([value,label]) => <button type="button" key={value} className={spiceLevel === value ? "menuOptionChip selected" : "menuOptionChip"} aria-pressed={spiceLevel === value} onClick={() => { setSpiceLevel(value); setCurrentPage(1); }}>{label}</button>)}
                   </div>
                 </div>
                 <div className="menuChipGroup">
                   <strong>Customer rating</strong>
                   <div className="menuOptionChips">
-                    {[["0","Any rating"],["3","3.0+ ★"],["3.5","3.5+ ★"],["4","4.0+ ★"],["4.5","4.5+ ★"]].map(([value,label]) => <button type="button" key={value} className={minimumRating === value ? "menuOptionChip selected" : "menuOptionChip"} onClick={() => { setMinimumRating(value); setCurrentPage(1); }}>{label}</button>)}
+                    {[["0","Any rating"],["3","3.0+ ★"],["3.5","3.5+ ★"],["4","4.0+ ★"],["4.5","4.5+ ★"]].map(([value,label]) => <button type="button" key={value} className={minimumRating === value ? "menuOptionChip selected" : "menuOptionChip"} aria-pressed={minimumRating === value} onClick={() => { setMinimumRating(value); setCurrentPage(1); }}>{label}</button>)}
                   </div>
                 </div>
                 <label className={featuredOnly ? "menuFeaturedToggle active" : "menuFeaturedToggle"}>
