@@ -420,7 +420,7 @@ function Home() {
                   className="foodCardImage"
                 >
                   <img src={resolveFoodImage(food.image) || BannerImage} alt={food.name} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = BannerImage; }} />
-                  {Number.isFinite(Number(food.rating)) && Number(food.rating) > 0 && Number(food.ratingCount) > 0 && <span className="foodRating"><StarRoundedIcon />{Number(food.rating).toFixed(1)}</span>}
+                  {Number.isFinite(Number(food.rating)) && Number(food.rating) > 0 && Number(food.ratingCount) > 0 && <span className="foodRating" aria-label={`Rated ${Number(food.rating).toFixed(1)} out of 5 from ${Number(food.ratingCount)} reviews`}><StarRoundedIcon aria-hidden="true" />{Number(food.rating).toFixed(1)}</span>}
                 </Link>
 
                 {/* Food information */}
