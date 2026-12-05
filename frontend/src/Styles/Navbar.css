@@ -596,3 +596,21 @@ body.dark-mode .navbar-search-clear { background: #303030; color: #ddd; }
 }
 body.dark-mode .navbar { background: rgba(17,16,15,.97); border-color: #35302d; }
 body.dark-mode .menu-links { background: rgba(27,26,25,.99); }
+
+
+/* Route-aware navigation state */
+.menu-links > a.active {
+  color: var(--nav-accent);
+}
+.menu-links > a.active::after {
+  transform: scaleX(1);
+}
+@media (max-width: 800px) {
+  .menu-links > a.active {
+    background: #fff1f3;
+    color: var(--nav-accent);
+  }
+}
+body.dark-mode .menu-links > a.active {
+  color: #ff7185;
+}
