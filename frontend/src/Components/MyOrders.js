@@ -821,12 +821,16 @@ function MyOrders() {
                               rows={3}
                               maxLength={3000}
                               minLength={10}
+                              aria-describedby={`my-order-support-count-${order.id}`}
                               value={supportDrafts[order.id] || ""}
                               onChange={(event) => setSupportDrafts((current) => ({ ...current, [order.id]: event.target.value }))}
                               placeholder="Describe the issue with this order (at least 10 characters)…"
                               disabled={Boolean(supportStates[order.id]?.sending)}
                             />
                           </label>
+                          <p className="my-order-support-count" id={`my-order-support-count-${order.id}`} aria-live="polite">
+                            {(supportDrafts[order.id] || "").length}/3000 characters · Minimum 10
+                          </p>
                           {supportStates[order.id]?.submitError && <p className="my-order-support-error" role="alert">{supportStates[order.id].submitError}</p>}
                           {supportStates[order.id]?.notice && <p className="my-order-support-success" role="status">{supportStates[order.id].notice}</p>}
                           <button type="button" className="my-order-support-send" onClick={() => submitOrderSupport(order.id)} disabled={Boolean(supportStates[order.id]?.sending)}>
