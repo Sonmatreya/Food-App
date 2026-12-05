@@ -1243,3 +1243,19 @@ body.dark-mode .cartRewardsHint {
   background: #2b2418;
   color: #e8cc8d;
 }
+
+
+/* Cart and basket visual refinement */
+.cartPage { background: #fffdfc; }
+.cartPageHeader h1 { letter-spacing: -.04em; }
+.cartLayout { gap: 22px; }
+.cartCard, .cartSummary { border-radius: 18px; box-shadow: 0 8px 26px rgba(42,18,24,.055); }
+.cartCardHeader { border-bottom-color: #f0e7e9; }
+.cartItem { padding-top: 20px; padding-bottom: 20px; }
+.cartItemImage { border-radius: 13px; background: #fff1f3; }
+.cartQuantity { border-radius: 10px; overflow: hidden; }
+.cartQuantity button { border-radius: 0; }
+.couponInput { border-radius: 12px; }
+.checkoutButton { border-radius: 12px; box-shadow: 0 9px 22px rgba(227,24,55,.16); }
+.checkoutButton:hover { box-shadow: 0 12px 26px rgba(227,24,55,.22); }
+.emptyCart { border-radius: 18px; }
