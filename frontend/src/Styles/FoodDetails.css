@@ -339,7 +339,8 @@
   cursor: not-allowed;
 }
 
-.quantityControls span {
+.quantityControls span,
+.quantityControls output {
   width: 46px;
   text-align: center;
   color: #222;
