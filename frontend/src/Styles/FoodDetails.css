@@ -1627,3 +1627,17 @@ body.dark-mode .buyNowButton {
   .foodDetailsLoading *::before,
   .foodDetailsLoading *::after { animation: none !important; }
 }
+
+
+/* Food detail and review presentation refinement */
+.foodDetailsPage { background: #fffdfc; }
+.foodBreadcrumb { color: #766d70; }
+.foodDetails { border-radius: 22px; overflow: hidden; box-shadow: 0 12px 34px rgba(42,18,24,.07); }
+.foodDetailsImageWrapper { background: #fff1f3; }
+.foodDetailsContent h1 { letter-spacing: -.045em; }
+.foodPrice { color: #e31837; }
+.ingredientTag { border-radius: 999px; }
+.quantityControls { border-radius: 11px; overflow: hidden; }
+.addToCartButton { border-radius: 12px; box-shadow: 0 9px 22px rgba(227,24,55,.15); }
+.foodReviewsSection { border-radius: 18px; }
+.reviewItem { border-radius: 13px; }
