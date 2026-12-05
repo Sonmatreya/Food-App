@@ -24,6 +24,8 @@ const DISCOVERY = [
   { label: "Pizza", icon: "🍕", prompt: "Show me pizza" },
   { label: "For my cart", icon: "🛒", prompt: "Suggest something for my cart" },
   { label: "Picked for you", icon: "✦", prompt: "Recommend dishes for me based on my recent orders and preferences" },
+  { label: "Something sweet", icon: "🍰", prompt: "Show me desserts and sweet dishes" },
+  { label: "Fresh & light", icon: "🥗", prompt: "Show me fresh salads" },
 ];
 
 function FoodCard({ food, onAdd }) {
@@ -150,8 +152,13 @@ export default function AIAssistant() {
           <div className="foodAiHeroIcon">✦</div>
           <span className="foodAiEyebrow">GOOD FOOD, JUST A QUESTION AWAY</span>
           <h1>What are you<br />craving today?</h1>
-          <p>Discover dishes from our menu. Tell FoodAI your taste, budget or dietary preference and get suggestions picked for you.</p>
-          <div className="foodAiSearchHint"><span>✦</span> Ask for a dish, mood, ingredient or budget below</div>
+          <p>Tell us what you feel like eating. Explore real dishes from our menu by craving, taste, dietary preference or budget.</p>
+          <form className="foodAiHeroSearch" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
+            <span aria-hidden="true">⌕</span>
+            <input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Try “spicy paneer under ₹200”" maxLength={500} aria-label="Search food with FoodAI" />
+            <button type="submit" disabled={loading || !message.trim()}>Find food</button>
+          </form>
+          <div className="foodAiSearchHint"><span>✦</span> Ask naturally. FoodAI will find matching dishes from our menu.</div>
           <div className="foodAiDiscoveryHeading"><h2>Explore your way</h2><span>Quick picks</span></div>
           <div className="foodAiDiscoveryGrid">
             {DISCOVERY.map((item) => <button type="button" key={item.label} className="foodAiDiscovery" onClick={() => sendMessage(item.prompt)}><span>{item.icon}</span><strong>{item.label}</strong><i>›</i></button>)}
