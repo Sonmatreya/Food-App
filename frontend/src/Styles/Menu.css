@@ -1824,3 +1824,26 @@ body.dark-mode .menuPage .sortBox select {
 @media (prefers-reduced-motion: reduce) {
   .menuPage .categoryFilter { transition: none; }
 }
+
+
+/* Menu experience refinement */
+.menuPage { background: #fffdfc; }
+.menuPage .menuHero { position: relative; overflow: hidden; }
+.menuPage .menuHero::before {
+  content: ""; position: absolute; width: 360px; height: 360px; right: 7%; top: -190px;
+  border: 1px solid rgba(255,255,255,.16); border-radius: 50%; pointer-events: none;
+}
+.menuPage .menuSection { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+.menuPage .menuSearchBox { border-radius: 15px; box-shadow: 0 8px 24px rgba(42,18,24,.055); }
+.menuPage .categoryFilter { border-radius: 999px; font-weight: 700; }
+.menuPage .categoryFilter.active { box-shadow: 0 5px 14px rgba(227,24,55,.14); }
+.menuPage .menuCard { border-radius: 18px; overflow: hidden; }
+.menuPage .menuCard:hover { border-color: rgba(227,24,55,.25); }
+.menuPage .menuImage { background: #fff1f3; }
+.menuPage .menuContent { padding: 17px; }
+.menuPage .menuAddButton, .menuPage .menuQuickAdd { border-radius: 10px; font-weight: 800; }
+.menuPage .menuResultHeader { align-items: end; }
+@media(max-width:650px) {
+  .menuPage .menuSection { width: calc(100% - 28px); }
+  .menuPage .menuContent { padding: 13px; }
+}
