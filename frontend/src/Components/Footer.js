@@ -1,30 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import "../Styles/Footer.css";
 
 function Footer() {
-  const handleNewsletterSubmit = (event) => {
-    event.preventDefault();
-  };
-
   return (
     <footer className="footer">
       <div className="footer-section footer-brand">
-        <div className="footer-logo">🍴</div>
+        <div className="footer-logo" aria-hidden="true">🍴</div>
         <h2>Food App</h2>
-        <p>
-          Fresh food, simple ordering and a smooth experience from menu to
-          delivery.
-        </p>
-        <div className="socialmedia" aria-label="Social media">
-          <button type="button" aria-label="Instagram"><InstagramIcon /></button>
-          <button type="button" aria-label="Facebook"><FacebookIcon /></button>
-          <button type="button" aria-label="LinkedIn"><LinkedInIcon /></button>
-        </div>
+        <p>Fresh food, simple ordering and a smooth experience from menu to delivery.</p>
+        <Link className="footer-menu-cta" to="/menu">
+          Explore the menu <ArrowForwardIcon />
+        </Link>
       </div>
 
       <div className="footer-section">
@@ -45,21 +33,11 @@ function Footer() {
       </div>
 
       <div className="footer-section newsletter">
-        <h3>Stay in the loop</h3>
-        <p>
-          Get food updates, special offers and product news from Food App.
-        </p>
-        <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
-          <input
-            type="email"
-            placeholder="Your email address"
-            aria-label="Email address"
-            required
-          />
-          <button type="submit" aria-label="Subscribe">
-            Subscribe <ArrowForwardIcon />
-          </button>
-        </form>
+        <h3>Made for your cravings</h3>
+        <p>Discover the available dishes, check clear menu prices and review your order before checkout.</p>
+        <Link className="footer-menu-cta" to="/menu">
+          Find something delicious <ArrowForwardIcon />
+        </Link>
       </div>
 
       <div className="footer-bottom">
