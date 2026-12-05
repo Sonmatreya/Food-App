@@ -217,3 +217,13 @@
     line-height: 1.6;
   }
 }
+
+
+/* Match footer accents to the primary Food App identity */
+.footer-section h3 { color: #ff6479; }
+.footer-brand .footer-logo { background: rgba(227,24,55,.18); }
+.footer-section a:hover { color: #ff6479; }
+.socialmedia button:hover { border-color: #e31837; background: #e31837; }
+.newsletter-form input:focus { border-color: #e31837; }
+.newsletter-form button { background: #e31837; }
+.newsletter-form button:hover { background: #c91530; }
