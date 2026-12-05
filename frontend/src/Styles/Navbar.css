@@ -569,3 +569,30 @@ body.dark-mode .navbar-search-clear { background: #303030; color: #ddd; }
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* Unified Food App navigation palette */
+:root {
+  --nav-text: #21191b;
+  --nav-muted: #766d70;
+  --nav-border: #eee5e7;
+  --nav-accent: #e31837;
+  --nav-surface: #fff7f8;
+  --nav-shadow: 0 12px 34px rgba(42,18,24,.08);
+}
+.navbar { background: rgba(255,253,252,.96); border-bottom-color: var(--nav-border); }
+.delivery-location > svg, .menu-links > a:hover, .location-button:hover strong { color: var(--nav-accent); }
+.menu-links > a::after { background: var(--nav-accent); }
+.nav-icon-button, .account-button, .toggle-button { border-color: var(--nav-border); }
+.nav-icon-button:hover { border-color: rgba(227,24,55,.3); background: #fff7f8; }
+.login-btn, .mobile-login { background: var(--nav-accent); }
+.login-btn:hover { background: #c91530; }
+.user-avatar-placeholder { background: var(--nav-accent); }
+@media (max-width: 800px) {
+  .menu-links { background: rgba(255,253,252,.99); border-color: var(--nav-border); }
+  .menu-links > a:hover { background: #fff1f3; color: var(--nav-accent); }
+  .mobile-account-actions button, .mobile-login { background: var(--nav-accent); }
+  .mobile-account-actions button:last-child { background: #fff1f3; color: var(--nav-accent); }
+}
+body.dark-mode .navbar { background: rgba(17,16,15,.97); border-color: #35302d; }
+body.dark-mode .menu-links { background: rgba(27,26,25,.99); }
