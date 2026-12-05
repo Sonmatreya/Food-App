@@ -210,3 +210,11 @@ body.dark-mode .profile-quick-card button:hover { background: #332024; border-co
   .profile-reward-card .profile-rewards-error { grid-column: 1 / -1; }
 }
 
+
+
+/* Customer account accent consistency */
+.profile-avatar { background: #e31837; }
+.profile-account-type { background: #fff0f2; color: #c91530; }
+.profile-order-button { border-color: #e31837; background: #e31837; }
+.profile-order-button:hover { background: #c91530; }
+.profile-list-item:hover:not(.profile-list-item-static) { background: #fff8f9; }
