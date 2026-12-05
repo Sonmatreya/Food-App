@@ -307,7 +307,7 @@ function FoodDetails() {
         <div className="foodDetailsContent">
           <span className="foodCategory">{food.category}</span>
           <h1>{food.name}</h1>
-          <div className="foodRatingRow">{hasRating ? <><span className="ratingStars" aria-label="Rated out of five">★★★★★</span><strong>{rating.toFixed(1)}</strong><span className="ratingText">{ratingCount} customer rating{ratingCount === 1 ? "" : "s"}</span></> : <span className="ratingText">No customer ratings yet</span>}</div>
+          <div className="foodRatingRow" aria-label={hasRating ? `Rated ${rating.toFixed(1)} out of 5 from ${ratingCount} customer ratings` : "No customer ratings yet"}>{hasRating ? <><span className="ratingStars" aria-label="Rated out of five">★★★★★</span><strong>{rating.toFixed(1)}</strong><span className="ratingText">{ratingCount} customer rating{ratingCount === 1 ? "" : "s"}</span></> : <span className="ratingText">No customer ratings yet</span>}</div>
           <div className="foodPrice">₹{price.toFixed(2)}</div>
           <p className="foodDescription">{food.description}</p>
 
@@ -376,12 +376,12 @@ function FoodDetails() {
           <div className="cookingRequest">
             <h3>Add a cooking request <span>(optional)</span></h3>
             <p>The restaurant will try its best to fulfil your requests. However, refunds or cancellations related to such requests won't be possible.</p>
-            <div className="cookingRequestInput"><textarea aria-label="Optional cooking request" value={cookingRequest} onChange={handleCookingRequestChange} placeholder="e.g. Don't make it too spicy" maxLength={100} disabled={!food.isAvailable} /><span>{cookingRequest.length}/100</span></div>
+            <div className="cookingRequestInput"><textarea id="cooking-request" aria-label="Optional cooking request" aria-describedby="cooking-request-count" value={cookingRequest} onChange={handleCookingRequestChange} placeholder="e.g. Don't make it too spicy" maxLength={100} disabled={!food.isAvailable} /><span id="cooking-request-count" aria-live="polite">{cookingRequest.length}/100 characters</span></div>
           </div>
 
           <div className="quantitySection">
             <h3>Quantity</h3>
-            <div className="quantityControls" aria-label="Choose quantity"><button type="button" onClick={decreaseQuantity} disabled={!food.isAvailable || quantity === 1} aria-label="Decrease quantity">−</button><span aria-live="polite" aria-atomic="true">{quantity}</span><button type="button" onClick={increaseQuantity} disabled={!food.isAvailable} aria-label="Increase quantity">+</button></div>
+            <div className="quantityControls" role="group" aria-label="Choose quantity"><button type="button" onClick={decreaseQuantity} disabled={!food.isAvailable || quantity === 1} aria-label="Decrease quantity">−</button><output aria-live="polite" aria-atomic="true" aria-label={`Quantity: ${quantity}`}>{quantity}</output><button type="button" onClick={increaseQuantity} disabled={!food.isAvailable} aria-label="Increase quantity">+</button></div>
           </div>
 
           <div className="orderSummary"><div><span>Price</span><strong>₹{price.toFixed(2)}</strong></div><div><span>Quantity</span><strong>× {quantity}</strong></div><div className="summaryTotal"><span>Total</span><strong>₹{totalPrice.toFixed(2)}</strong></div></div>
