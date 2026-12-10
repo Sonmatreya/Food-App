@@ -330,3 +330,8 @@
 .admin-quick-icon { color: #e31837; }
 .admin-dashboard-bottom-banner button { background: #e31837; }
 .admin-dashboard-bottom-banner button:hover { background: #c91530; }
+
+/* Four operational shortcuts, including the in-app customer support inbox. */
+.admin-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.admin-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.admin-quick-actions{grid-template-columns:1fr}}
