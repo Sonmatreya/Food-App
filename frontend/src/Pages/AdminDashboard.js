@@ -95,6 +95,7 @@ const AdminDashboard = () => {
     { title: "Manage Orders", text: "Review, confirm and update active orders.", path: "/admin/orders", icon: "▣", tone: "red" },
     { title: "Customers", text: "View accounts and complete order history.", path: "/admin/customers", icon: "♙", tone: "green" },
     { title: "Food & Menu", text: "Manage dishes, prices and availability.", path: "/admin/menu", icon: "☷", tone: "gold" },
+    { title: "Support Inbox", text: "Read customer issues and send in-app replies.", path: "/admin/support", icon: "✉", tone: "dark" },
   ];
 
   return (
