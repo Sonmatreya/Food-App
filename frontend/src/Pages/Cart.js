@@ -19,6 +19,8 @@ function Cart() {
   const [couponMessage, setCouponMessage] = useState("");
   const [couponLoading, setCouponLoading] = useState(true);
   const [couponLoadError, setCouponLoadError] = useState("");
+  const [validatingCart, setValidatingCart] = useState(false);
+  const [cartValidationError, setCartValidationError] = useState("");
 
   const loadCoupons = useCallback(async () => {
     setCouponLoading(true);
@@ -119,23 +121,28 @@ function Cart() {
     setCouponMessage(`Coupon ${coupon.code} applied successfully!`);
     showToast(`Coupon ${coupon.code} applied`, "success");
   };
-  const handleProceedToCheckout = () => {
-    const checkoutState = {
-      cartItems,
-      subtotal,
-      discount,
-      deliveryFee,
-      serviceFee,
-      tax,
-      grandTotal,
-      deliveryType,
-      coupon: appliedCoupon,
-    };
-
-    // Pickup orders do not need a delivery address.
-    navigate(deliveryType === "pickup" ? "/payment" : "/delivery-address", {
-      state: checkoutState,
-    });
+  const handleProceedToCheckout = async () => {
+    if (validatingCart) return;
+    setValidatingCart(true);
+    setCartValidationError("");
+    try {
+      const checks = await Promise.all(cartItems.map(async (item) => {
+        const foodId = String(item._id || item.id || item.cartItemId || "");
+        if (!/^[a-f\d]{24}$/i.test(foodId)) return { name: item.name || "An item", issue: "has an invalid product reference" };
+        const response = await fetch(`${API_URL}/api/foods/${encodeURIComponent(foodId)}`, { headers: { Accept: "application/json" } });
+        const data = await response.json().catch(() => null);
+        if (response.status === 404 || !data?.food) return { name: item.name || "An item", issue: "is no longer on the menu" };
+        if (!response.ok || !data.success) throw new Error(data?.message || "We could not verify your cart. Please try again.");
+        if (data.food.isAvailable === false) return { name: data.food.name || item.name || "An item", issue: "is currently unavailable" };
+        if (Number(data.food.price) !== Number(item.price)) return { name: data.food.name || item.name || "An item", issue: "has a new price of ₹" + Number(data.food.price).toFixed(2) + ". Update it from the menu" };
+        return null;
+      }));
+      const issues = checks.filter(Boolean);
+      if (issues.length) { setCartValidationError(issues.map((item) => item.name + " " + item.issue + ".").join(" ")); return; }
+      const checkoutState = { cartItems, subtotal, discount, deliveryFee, serviceFee, tax, grandTotal, deliveryType, coupon: appliedCoupon };
+      navigate(deliveryType === "pickup" ? "/payment" : "/delivery-address", { state: checkoutState });
+    } catch (error) { setCartValidationError(error.message || "Unable to verify your cart. Please try again."); }
+    finally { setValidatingCart(false); }
   };
   useEffect(() => {
     if (!location.state?.autoCheckout || !cartItems.length) return;
@@ -240,7 +247,7 @@ function Cart() {
         {deliveryType === "delivery" && deliveryFee === 0 && <p className="freeDeliveryMessage">🎉 You unlocked FREE delivery!</p>}
         <div className="summaryDivider"></div><div className="summaryRow grandTotal"><span>Total</span><strong>₹{grandTotal.toFixed(2)}</strong></div>
         {discount > 0 && <p className="totalSavings">You saved ₹{discount.toFixed(2)}</p>}
-        <button type="button" className="checkoutButton" onClick={handleProceedToCheckout}>{deliveryType === "delivery" ? "Proceed to Address" : "Proceed to Checkout"}<span>→</span></button><p className="cartRewardsHint">⭐ Have Foodie Points? You can redeem them on the payment step.</p><p className="secureCheckout">🔒 Secure checkout</p></aside>
+        {cartValidationError && <div className="cartValidationError" role="alert"><strong>Please review your cart</strong><p>{cartValidationError}</p><Link to="/menu">View menu and update items</Link></div>}<button type="button" className="checkoutButton" onClick={handleProceedToCheckout} disabled={validatingCart}>{validatingCart ? "Checking availability…" : deliveryType === "delivery" ? "Proceed to Address" : "Proceed to Checkout"}<span>{validatingCart ? "…" : "→"}</span></button><p className="cartRewardsHint">⭐ Have Foodie Points? You can redeem them on the payment step.</p><p className="secureCheckout">🔒 Secure checkout</p></aside>
       </div>
     </div>
   );
