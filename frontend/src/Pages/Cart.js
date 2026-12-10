@@ -131,8 +131,8 @@ function Cart() {
         if (!/^[a-f\d]{24}$/i.test(foodId)) return { name: item.name || "An item", issue: "has an invalid product reference" };
         const response = await fetch(`${API_URL}/api/foods/${encodeURIComponent(foodId)}`, { headers: { Accept: "application/json" } });
         const data = await response.json().catch(() => null);
-        if (response.status === 404 || !data?.food) return { name: item.name || "An item", issue: "is no longer on the menu" };
-        if (!response.ok || !data.success) throw new Error(data?.message || "We could not verify your cart. Please try again.");
+        if (response.status === 404) return { name: item.name || "An item", issue: "is no longer on the menu" };
+        if (!response.ok || !data?.success || !data?.food) throw new Error(data?.message || "We could not verify your cart. Please try again.");
         if (data.food.isAvailable === false) return { name: data.food.name || item.name || "An item", issue: "is currently unavailable" };
         if (Number(data.food.price) !== Number(item.price)) return { name: data.food.name || item.name || "An item", issue: "has a new price of ₹" + Number(data.food.price).toFixed(2) + ". Update it from the menu" };
         return null;
