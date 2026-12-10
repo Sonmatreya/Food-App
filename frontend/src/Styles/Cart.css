@@ -1259,3 +1259,6 @@ body.dark-mode .cartRewardsHint {
 .checkoutButton { border-radius: 12px; box-shadow: 0 9px 22px rgba(227,24,55,.16); }
 .checkoutButton:hover { box-shadow: 0 12px 26px rgba(227,24,55,.22); }
 .emptyCart { border-radius: 18px; }
+
+/* Live menu validation feedback shown before checkout. */
+.cartValidationError{margin:12px 0;padding:12px 13px;border:1px solid #f0c3c8;border-radius:10px;background:#fff5f6;color:#8f1d2a;font-size:12px;line-height:1.5}.cartValidationError strong{display:block;margin-bottom:4px;font-size:12px}.cartValidationError p{margin:0 0 7px}.cartValidationError a{color:#bd2634;font-weight:800;text-decoration:underline;text-underline-offset:2px}.checkoutButton:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}@media(prefers-color-scheme:dark){.cartValidationError{background:#351c21;border-color:#74333d;color:#ffc4ca}.cartValidationError a{color:#ffabb4}}
