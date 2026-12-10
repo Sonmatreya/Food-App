@@ -143,26 +143,35 @@ const processPayUResponse = async (req, res, isWebhook = false) => {
 
     const status = String(body.status || "").toLowerCase();
     if (status === "success") {
-      if (order.paymentStatus !== "paid") {
-        order.paymentStatus = "paid";
-        await order.save();
-      }
-    } else if (["failure", "usercancelled", "cancel"].includes(status) && order.paymentStatus !== "paid") {
-      // A failed payment attempt is not the same as an operational order cancellation.
-      // Keep the order's lifecycle status intact so the customer/admin can review it
-      // and a legitimate retry or delayed verified success callback is not blocked.
-      order.paymentStatus = "failed";
-      await order.save();
+      // Use a single-document atomic update rather than saving the previously-read
+      // document. PayU can deliver the browser return and webhook concurrently;
+      // a stale failure document must never overwrite a verified successful payment.
+      await Order.updateOne(
+        { _id: order._id },
+        { $set: { paymentStatus: "paid" } }
+      );
+    } else if (["failure", "usercancelled", "cancel"].includes(status)) {
+      // The condition is re-evaluated atomically by MongoDB. If a success callback
+      // wins the race, this failure callback cannot downgrade the paid order.
+      await Order.updateOne(
+        { _id: order._id, paymentStatus: { $ne: "paid" } },
+        { $set: { paymentStatus: "failed" } }
+      );
       // Keep redeemed points reserved while this order remains retryable.
       // Cancelling the order uses the existing cancellation flow to refund them.
     }
+
+    // Read the persisted state after the atomic update so redirects and webhook
+    // acknowledgements reflect the winning callback, not a stale in-memory copy.
+    const latestOrder = await Order.findById(order._id).select("paymentStatus");
+    if (!latestOrder) return res.status(404).send("Order not found.");
 
     if (isWebhook) return res.status(200).send("OK");
 
     // Base the browser redirect on the persisted order state, not only this
     // callback's status. A late duplicate failure callback must not show a failed
     // payment page after an earlier verified success already marked the order paid.
-    const result = order.paymentStatus === "paid" ? "success" : "failed";
+    const result = latestOrder.paymentStatus === "paid" ? "success" : "failed";
     // Use the same final confirmation page for mobile and desktop PayU returns.
     // Keep /payment-success available for existing bookmarks and older links.
     return res.redirect(303, result === "success"
